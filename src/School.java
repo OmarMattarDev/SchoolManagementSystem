@@ -140,8 +140,8 @@ public class School {
     }
 
     public List<Student> getStudentsAboveGPA(double gpa){
-        if(gpa<0||gpa>4){
-            throw new IllegalArgumentException("GPA must be between 0 and 4");
+        if(gpa<0.0||gpa>4.0){
+            throw new IllegalArgumentException("GPA must be between 0.0 and 4.0");
         }
         return students.values()
                 .stream()
@@ -167,7 +167,7 @@ public class School {
 
     public List<Teacher> getTeachersWithSalaryAbove(double salary){
         if(salary<=0){
-            throw new IllegalArgumentException("Salary must be positive");
+            throw new IllegalArgumentException("Salary must be greater than 0");
         }
         return teachers.values()
                 .stream()
@@ -560,7 +560,7 @@ public class School {
 
     public boolean anyTeacherHasSalaryAbove(double salary){
         if(salary<=0){
-            throw new IllegalArgumentException("Salary must be positive");
+            throw new IllegalArgumentException("Salary must be greater than 0");
         }
         return teachers.values()
                 .stream()

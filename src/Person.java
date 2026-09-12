@@ -35,28 +35,32 @@ public abstract class Person {
         return status;
     }
 
-    private void setName(String name) {
+    protected void setName(String name) {
         if(name == null || name.isBlank()){
             throw new IllegalArgumentException("Name cannot be null or blank");
         }
-        this.name = name.trim();
+        String trimmedName=name.trim();
+        if(trimmedName.length()<3){
+            throw new IllegalArgumentException("Name must be at least 3 characters");
+        }
+        this.name = trimmedName;
     }
 
-    private void setAge(int age) {
-        if(age<=0){
-            throw new IllegalArgumentException("Age must be greater than 0");
+    protected void setAge(int age) {
+        if(age<17||age>65){
+            throw new IllegalArgumentException("Age must be between 17 and 65");
         }
         this.age=age;
     }
 
-    private void setId(int id) {
-        if(id<=0){
-            throw new IllegalArgumentException("Id must be greater than 0");
+    protected void setId(int id) {
+        if(id<1000){
+            throw new IllegalArgumentException("ID cannot be less than 1000");
         }
         this.id = id;
     }
 
-    private void setStatus(PersonStatus status) {
+    protected void setStatus(PersonStatus status) {
         if(status==null){
             throw new IllegalArgumentException("Status cannot be null");
         }

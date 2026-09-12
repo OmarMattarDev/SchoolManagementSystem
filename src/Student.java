@@ -34,9 +34,25 @@ public class Student extends Person{
         return new HashSet<>(courses);
     }
 
+    @Override
+    protected void setId(int id) {
+        if(id<10000){
+            throw new IllegalArgumentException("Student ID cannot be less than 10000");
+        }
+        super.setId(id);
+    }
+
+    @Override
+    protected void setAge(int age) {
+        if(age<17||age>30){
+            throw new IllegalArgumentException("Student age must be between 17 and 30");
+        }
+        super.setAge(age);
+    }
+
     private void setGpa(double gpa) {
-        if(gpa<0||gpa>4){
-            throw new IllegalArgumentException("GPA must be between 0 and 4");
+        if(gpa<0.0||gpa>4.0){
+            throw new IllegalArgumentException("GPA must be between 0.0 and 4.0");
         }
         this.gpa = gpa;
     }
@@ -56,18 +72,20 @@ public class Student extends Person{
         setLevel(level+1);
     }
 
-    public boolean addCourse(String course){
+    public void addCourse(String course){
         if(course == null || course.isBlank()){
             throw new IllegalArgumentException("Course cannot be null or blank");
         }
-        return courses.add(course.trim().toUpperCase(Locale.ROOT));
+        String trimmedUpperCourse=course.trim().toUpperCase(Locale.ROOT);
+        courses.add(trimmedUpperCourse);
     }
 
     public boolean removeCourse(String course){
         if (course == null || course.isBlank()) {
             throw new IllegalArgumentException("Course cannot be null or blank");
         }
-        return courses.remove(course.trim().toUpperCase(Locale.ROOT));
+        String trimmedUpperCourse=course.trim().toUpperCase(Locale.ROOT);
+        return courses.remove(trimmedUpperCourse);
     }
 
 

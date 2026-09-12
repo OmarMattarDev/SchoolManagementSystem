@@ -16,7 +16,7 @@ public class Main {
         // =========================
 
         Student s1 = new Student(
-                1,
+                10000,
                 "Omar",
                 20,
                 PersonStatus.ACTIVE,
@@ -25,7 +25,7 @@ public class Main {
         );
 
         Student s2 = new Student(
-                2,
+                10001,
                 "Ali",
                 21,
                 PersonStatus.ACTIVE,
@@ -34,7 +34,7 @@ public class Main {
         );
 
         Student s3 = new Student(
-                3,
+                10002,
                 "Ahmed",
                 19,
                 PersonStatus.SUSPENDED,
@@ -43,7 +43,7 @@ public class Main {
         );
 
         Student s4 = new Student(
-                4,
+                10003,
                 "Mona",
                 20,
                 PersonStatus.ACTIVE,
@@ -52,7 +52,7 @@ public class Main {
         );
 
         Student s5 = new Student(
-                5,
+                10004,
                 "Sara",
                 22,
                 PersonStatus.GRADUATED,
@@ -88,7 +88,7 @@ public class Main {
         // =========================
 
         Teacher t1 = new Teacher(
-                101,
+                1000,
                 "Mohamed",
                 35,
                 PersonStatus.ACTIVE,
@@ -97,7 +97,7 @@ public class Main {
         );
 
         Teacher t2 = new Teacher(
-                102,
+                1001,
                 "Ahmed",
                 42,
                 PersonStatus.ACTIVE,
@@ -106,7 +106,7 @@ public class Main {
         );
 
         Teacher t3 = new Teacher(
-                103,
+                1002,
                 "Mona",
                 31,
                 PersonStatus.SUSPENDED,
@@ -115,7 +115,7 @@ public class Main {
         );
 
         Teacher t4 = new Teacher(
-                104,
+                1003,
                 "Sara",
                 38,
                 PersonStatus.ACTIVE,
@@ -191,7 +191,7 @@ public class Main {
         System.out.println("\n========== FIND PERSON ==========");
 
         System.out.println(
-                school.findPerson(1)
+                school.findPerson(10000)
         );
 
 
