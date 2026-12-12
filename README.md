@@ -1,319 +1,269 @@
 # 🏫 School Management System
 
-A Java-based School Management System that demonstrates Object-Oriented Programming, Collections, Lambda Expressions, and the Stream API.
+A Java-based School Management System built using **Object-Oriented Programming (OOP), Java Collections, Lambda Expressions, Stream API, MySQL, and JDBC**.
 
-The project simulates a simple school management system where students and teachers can be managed, searched, filtered, sorted, grouped, and analyzed using Java Collections and Stream API operations.
-
-## 🚀 Features
-
-* Add and manage students and teachers
-* Manage person statuses (`ACTIVE`, `SUSPENDED`, `GRADUATED`)
-* Manage student courses
-* Assign classes to teachers
-* Update student GPA and academic level
-* Increase student age
-* Increase and decrease teacher salary
-* Search for students and teachers
-* Filter students and teachers by different criteria
-* Sort students and teachers using different properties
-* Get top students and highest-paid teachers
-* Calculate GPA and salary statistics
-* Group students by level
-* Group teachers by subject
-* Group people by status
-* Count students by level
-* Count teachers by subject
-* Calculate average GPA by level
-* Calculate average salary by subject
-* Calculate total salary by subject
-* Find students and teachers using `Optional`
-* Perform matching operations using `anyMatch`, `allMatch`, and `noneMatch`
-* Work with courses using `Set`
-* Create different mappings using `Map`
-* Process and analyze school data using Java Streams
-
-## 🛠️ Technologies Used
-
-* Java
-* IntelliJ IDEA
-* Git
-* GitHub
-
-## 🧠 Concepts Practiced
-
-### Object-Oriented Programming
-
-The project applies several OOP concepts, including:
-
-* Classes and Objects
-* Encapsulation
-* Inheritance
-* Abstraction
-* Polymorphism
-* Constructor Chaining
-* Method Overriding
-
-### Enum
-
-The project uses an enum to represent the status of people in the school:
-
-```java
-PersonStatus {
-    ACTIVE,
-    SUSPENDED,
-    GRADUATED
-}
-```
-
-### Java Collections
-
-The project uses different Java Collections depending on the required operation:
-
-* `List`
-* `ArrayList`
-* `Set`
-* `HashSet`
-* `Map`
-* `HashMap`
-
-`HashSet` is used for managing student courses and teacher classes, while `HashMap` is used for managing students and teachers by their IDs.
-
-### Lambda Expressions
-
-Lambda expressions are used throughout the project for:
-
-* Filtering
-* Sorting
-* Matching
-* Finding elements
-* Processing collections
-
-### Comparator
-
-The project uses `Comparator` for different sorting operations, including:
-
-* Sorting students by GPA
-* Sorting students by name
-* Sorting students by age
-* Sorting teachers by salary
-* Sorting teachers by name
-* Sorting teachers by salary and age
-* Sorting students by GPA and name
-* Sorting persons by status and name
-
-### Stream API
-
-The project makes extensive use of Java Streams for:
-
-* Filtering
-* Mapping
-* Sorting
-* Finding elements
-* Matching elements
-* Collecting
-* Grouping
-* Partitioning
-* Joining
-* Calculating averages
-* Calculating totals
-* Calculating statistics
-* Processing nested collections using `flatMap`
-* Advanced grouping using downstream collectors
-
-### Collectors
-
-The project practices several `Collectors` operations, including:
-
-* `toList()`
-* `toSet()`
-* `toMap()`
-* `joining()`
-* `groupingBy()`
-* `partitioningBy()`
-* `mapping()`
-* `filtering()`
-* `flatMapping()`
-* `counting()`
-* `averagingDouble()`
-* `summingDouble()`
-* `maxBy()`
-
-### Optional
-
-`Optional` is used when searching for elements that may not exist, such as:
-
-* Highest GPA student
-* Lowest GPA student
-* Highest salary teacher
-* Lowest salary teacher
-* First excellent student
-* First Math teacher
-* Any active student
-
-### Summary Statistics
-
-The project uses Java summary statistics to analyze school data:
-
-* `IntSummaryStatistics`
-* `DoubleSummaryStatistics`
-
-These are used for GPA, salary, and age statistics.
-
-## 📂 Project Structure
-
-```text
-SchoolManagementSystem/
-│
-├── src/
-│   ├── Main.java
-│   ├── Person.java
-│   ├── PersonStatus.java
-│   ├── School.java
-│   ├── Student.java
-│   └── Teacher.java
-│
-├── .gitignore
-└── README.md
-```
-
-## ▶️ How to Run
-
-1. Clone the repository.
-2. Open the project in IntelliJ IDEA.
-3. Make sure Java is installed and configured.
-4. Open the `Main` class.
-5. Run the `Main` method.
-
-## 📌 Main Operations
-
-The `School` class provides many operations for managing and analyzing school data, including:
-
-### Management
-
-* `addPerson()`
-* `removePerson()`
-* `findPerson()`
-
-### Students
-
-* `getActiveStudents()`
-* `getStudentsAboveGPA()`
-* `getStudentsByLevel()`
-* `getStudentNames()`
-* `getAllGPAs()`
-* `getAllCourses()`
-* `getCoursesSorted()`
-
-### Teachers
-
-* `getActiveTeachers()`
-* `getTeachersWithSalaryAbove()`
-* `getTeachersBySubject()`
-* `getTeacherNames()`
-* `getAllSalaries()`
-
-### Sorting
-
-* `sortStudentsByGPA()`
-* `sortStudentsByName()`
-* `sortStudentsByAge()`
-* `sortStudentsByGPAThenName()`
-* `sortTeachersBySalary()`
-* `sortTeachersByName()`
-* `sortTeachersBySalaryThenAge()`
-* `sortPersonsById()`
-* `sortPersonsByStatusThenName()`
-
-### Top / Min / Max Operations
-
-* `top3Students()`
-* `top5HighestSalary()`
-* `getHighestGPAStudent()`
-* `getLowestGPAStudent()`
-* `getHighestSalaryTeacher()`
-* `getLowestSalaryTeacher()`
-* `studentWithMostCourses()`
-* `teacherWithMostClasses()`
-
-### Statistics
-
-* `averageGPA()`
-* `averageSalary()`
-* `totalGPA()`
-* `totalSalary()`
-* `gpaStatistics()`
-* `salaryStatistics()`
-* `studentsAgeStatistics()`
-* `teachersAgeStatistics()`
-
-### Grouping
-
-* `groupStudentsByLevel()`
-* `groupPersonsByStatus()`
-* `groupTeachersBySubject()`
-* `levelStudentNames()`
-* `subjectTeacherNames()`
-* `studentsCountByLevel()`
-* `teachersCountBySubject()`
-
-### Advanced Grouping & Aggregation
-
-* `averageGPAByLevel()`
-* `averageSalaryBySubject()`
-* `totalSalaryBySubject()`
-* `topStudentByLevel()`
-* `highestSalaryBySubject()`
-* `coursesByLevel()`
-* `activeStudentsByLevel()`
-
-### Partitioning
-
-* `partitionStudentsBySuccess()`
-* `partitionTeachersByHighSalary()`
-* `countPassedStudents()`
-* `passedStudentNames()`
-
-### Matching & Finding
-
-* `hasGraduatedStudent()`
-* `allStudentsPassed()`
-* `anyTeacherHasSalaryAbove()`
-* `noneSuspended()`
-* `findFirstExcellentStudent()`
-* `findFirstMathTeacher()`
-* `findAnyActiveStudent()`
-* `findAnyTeacherBySubject()`
-
-### Mapping & Joining
-
-* `teacherIdSubjectMap()`
-* `studentIdToName()`
-* `studentNames()`
-* `teacherNames()`
-
-## 🎯 Project Goal
-
-The main goal of this project is to apply and reinforce core Java and Stream API concepts by building a practical School Management System.
-
-The project focuses on using OOP, Collections, Lambda Expressions, Comparators, Optional, and the Stream API to manage and process real-world school data.
-
-## 🔮 Future Improvements
-
-Possible future improvements include:
-
-* Adding more school entities such as `Course`, `Department`, and `Classroom`
-* Adding a database using JDBC
-* Adding persistent data storage
-* Adding a graphical user interface
-* Adding user authentication
-* Adding attendance management
-* Adding an examination and grading system
-* Connecting the project to a backend using Spring Boot
+The project simulates the core backend operations of a school management platform, including user and role management, student and teacher profiles, classroom and subject scheduling, enrollments, grade tracking, attendance recording, and transactional multi-step workflows.
 
 ---
 
-### 👨‍💻 Author
+## ✨ Features
+
+### 👤 User Management
+- Register and manage system accounts with strict input validation.
+- Retrieve users by ID, username, or email.
+- Manage account statuses: `ACTIVE`, `SUSPENDED`, and `CLOSED`.
+- Manage user roles: `ADMIN`, `TEACHER`, and `STUDENT`.
+- Filter and sort users by role, status, and username.
+
+### 🎓 Student Management
+- Create and manage student profiles linked to user accounts.
+- Track grade level, date of birth, guardian contact phone, and enrollment date.
+- Manage student statuses: `ACTIVE`, `GRADUATED`, `SUSPENDED`, and `WITHDRAWN`.
+- Filter and sort students by grade level and status.
+
+### 👨‍🏫 Teacher Management
+- Create and manage teacher profiles linked to user accounts.
+- Track specialization, salary (`BigDecimal`), and hire date.
+- Manage teacher statuses: `ACTIVE`, `ON_LEAVE`, and `RESIGNED`.
+- Filter and sort teachers by specialization and salary.
+
+### 📚 Subject & Classroom Management
+- Create, update, activate/deactivate, and delete academic subjects with unique subject codes and maximum scores.
+- Create and manage classrooms by name, academic year, and maximum capacity.
+- Assign teachers to teach specific subjects in specific classrooms (`teacher_subjects`).
+
+### 📝 Enrollment Management
+- Enroll active students into active classrooms while enforcing classroom capacity limits and preventing duplicate enrollments.
+- Manage enrollment statuses: `ACTIVE`, `COMPLETED`, and `DROPPED`.
+- Retrieve students by classroom and classrooms by student.
+
+### 🎯 Grade Management
+- Record, update, and delete student grades by subject and exam type (`MIDTERM`, `FINAL`, `ASSIGNMENT`, `QUIZ`).
+- Validate scores against subject maximum limits (`0` to `maxScore`).
+- Calculate student averages, subject averages, and identify top-performing students.
+
+### 📅 Attendance Management
+- Record and update daily student attendance per classroom (`PRESENT`, `ABSENT`, `LATE`, `EXCUSED`).
+- Prevent duplicate attendance entries for the same student, classroom, and date.
+- Calculate student attendance rates and filter absences.
+
+### 🔄 Transactional Workflows
+- **Onboarding Workflow:** Register a `User` account and create the linked `Student` or `Teacher` profile in a single atomic transaction.
+- **Enrollment Workflow:** Verify active student status, active classroom status, and available seat capacity before enrolling a student atomically.
+- **Teaching Assignment Workflow:** Assign or atomically replace subject-teacher assignments for a classroom with automatic rollback on failure.
+
+### 📊 Reports
+- **User & Staff Report:** Total users, counts by role and account status, active teachers count, and average teacher salary.
+- **Student & Enrollment Report:** Total students by status, active enrollments per classroom, and classroom occupancy rates.
+- **Academic Performance Report:** Overall and per-subject average scores, pass/fail counts, and top-scoring student rankings.
+- **Attendance Report:** Total attendance records, counts by status (`PRESENT`, `ABSENT`, `LATE`, `EXCUSED`), and overall attendance rate percentage.
+
+---
+
+## 🧱 Project Architecture
+
+The project follows a clean layered architecture to separate responsibilities, isolate database logic, and keep business rules maintainable.
+
+| Package | Responsibility |
+|---|---|
+| `application` | Application entry point and end-to-end execution demo |
+| `config` | Database connection setup and external property loading |
+| `model` | Encapsulated domain entities, validation rules, and enums |
+| `dao` | Data Access Objects executing parameterized JDBC queries |
+| `service` | Single-entity business rules, validations, and service transactions |
+| `workflow` | Multi-service coordination and atomic cross-table transactions |
+| `report` | Analytical summaries and aggregated statistics |
+
+### 📁 Project Structure
+
+~~~text
+SchoolManagementSystem/
+│
+├── SchoolManagementDB/
+│   ├── database_setup.sql
+│   ├── tables.sql
+│   ├── basic_queries.sql
+│   └── indexes.sql
+│
+├── src/
+│   ├── config/
+│   │   └── database.properties.example
+│   │
+│   └── com/
+│       └── schoolmanagement/
+│           ├── application/
+│           │   └── Main.java
+│           │
+│           ├── config/
+│           │   └── DatabaseConnection.java
+│           │
+│           ├── model/
+│           │   ├── enums/
+│           │   │   ├── AccountStatus.java
+│           │   │   ├── AttendanceStatus.java
+│           │   │   ├── EnrollmentStatus.java
+│           │   │   ├── ExamType.java
+│           │   │   ├── StudentStatus.java
+│           │   │   ├── TeacherStatus.java
+│           │   │   └── UserRole.java
+│           │   ├── Attendance.java
+│           │   ├── Classroom.java
+│           │   ├── Enrollment.java
+│           │   ├── Grade.java
+│           │   ├── Student.java
+│           │   ├── Subject.java
+│           │   ├── Teacher.java
+│           │   ├── TeacherSubject.java
+│           │   └── User.java
+│           │
+│           ├── dao/
+│           │   ├── AttendanceDAO.java
+│           │   ├── ClassroomDAO.java
+│           │   ├── EnrollmentDAO.java
+│           │   ├── GradeDAO.java
+│           │   ├── StudentDAO.java
+│           │   ├── SubjectDAO.java
+│           │   ├── TeacherDAO.java
+│           │   ├── TeacherSubjectDAO.java
+│           │   └── UserDAO.java
+│           │
+│           ├── service/
+│           │   ├── AttendanceService.java
+│           │   ├── ClassroomService.java
+│           │   ├── EnrollmentService.java
+│           │   ├── GradeService.java
+│           │   ├── StudentService.java
+│           │   ├── SubjectService.java
+│           │   ├── TeacherService.java
+│           │   ├── TeacherSubjectService.java
+│           │   └── UserService.java
+│           │
+│           ├── workflow/
+│           │   ├── EnrollmentWorkflow.java
+│           │   ├── OnboardingWorkflow.java
+│           │   ├── TeachingAssignmentWorkflow.java
+│           │   └── WorkflowTransaction.java
+│           │
+│           └── report/
+│               ├── AcademicPerformanceReport.java
+│               ├── AttendanceReport.java
+│               ├── StudentEnrollmentReport.java
+│               └── UserStaffReport.java
+│
+├── .gitignore
+└── README.md
+~~~
+
+---
+
+## 🗄️ Database Design
+
+The project uses **MySQL** with a database named `SchoolManagementDB`.
+
+It contains 9 relational tables:
+
+| Table | Description |
+|---|---|
+| `users` | Stores login credentials, personal info, roles, and account statuses |
+| `students` | Stores student-specific academic and guardian details |
+| `teachers` | Stores teacher specialization, salary, and employment status |
+| `subjects` | Stores academic subjects, unique codes, and maximum scores |
+| `classrooms` | Stores classroom sections, academic years, and seat capacities |
+| `teacher_subjects` | Junction table linking teachers, subjects, and classrooms |
+| `enrollments` | Tracks student enrollments in classrooms |
+| `grades` | Stores student exam and assignment scores per subject |
+| `attendance` | Tracks daily student attendance records per classroom |
+
+The SQL scripts are located in the `SchoolManagementDB` directory.
+
+---
+
+## 🛠️ Technologies Used
+
+- **Java** – Core programming language (`java.time`, `BigDecimal`, functional interfaces).
+- **Object-Oriented Programming (OOP)** – Encapsulation, defensive domain validation, and separation of concerns.
+- **Java Collections Framework** – Managing and structuring domain objects.
+- **Lambda Expressions & Stream API** – Filtering, sorting, grouping, and aggregating data.
+- **MySQL** – Relational database management system.
+- **JDBC** – Connecting Java applications to MySQL with manual transaction control (`commit` / `rollback`).
+- **PreparedStatement** – Executing safe, parameterized SQL queries.
+- **Git & GitHub** – Version control and branch-based refactoring workflow.
+- **IntelliJ IDEA** – Development environment.
+
+---
+
+## ⚙️ Setup and Installation
+
+### 1. Clone the Repository
+
+~~~bash
+git clone -b jdbc-rebuild https://github.com/OmarMattarDev/SchoolManagementSystem.git
+~~~
+
+### 2. Create the Database
+
+Open MySQL and execute the SQL scripts in this order:
+
+1. `database_setup.sql`
+2. `tables.sql`
+3. `indexes.sql`
+
+The `basic_queries.sql` file contains example SQL queries for reference.
+
+### 3. Configure Database Connection
+
+Inside `src/config/`, create a local file named:
+
+~~~text
+database.properties
+~~~
+
+Add your own database credentials:
+
+~~~properties
+db.url=jdbc:mysql://localhost:3306/SchoolManagementDB
+db.username=YOUR_USERNAME
+db.password=YOUR_PASSWORD
+~~~
+
+The repository includes `database.properties.example` as a configuration template.
+
+**Important:** Never commit your actual database credentials to GitHub (`.gitignore` excludes `database.properties`).
+
+### 4. Add MySQL Connector/J
+
+Download **MySQL Connector/J** and add the JAR file to the project libraries in IntelliJ IDEA.
+
+### 5. Run the Application
+
+Open the project in IntelliJ IDEA and run:
+
+~~~text
+com.schoolmanagement.application.Main
+~~~
+
+The `Main` class executes a comprehensive demonstration of the application's workflows, services, and reports using sample data.
+
+> ⚠️ The demo inserts records with predefined unique values. Run it against a fresh, empty database. Running it again without cleaning the sample data may cause duplicate-entry errors.
+
+---
+
+## 📚 What This Project Demonstrates
+
+This project applies backend Java engineering principles in a practical application connected to a relational database:
+
+- Designing and organizing a clean, multi-layered Java application (`model`, `dao`, `service`, `workflow`, `report`).
+- Enforcing defensive programming and domain invariants inside model entities.
+- Working with Java Collections, Lambda Expressions, and Stream API pipelines.
+- Designing normalized relational database schemas with foreign keys, constraints, and indexes.
+- Implementing full CRUD operations using JDBC, `PreparedStatement`, and `ResultSet`.
+- Managing atomic multi-step database transactions with commit and rollback handling.
+- Securing sensitive database configuration using externalized `.properties` files.
+
+---
+
+## 👨‍💻 Author
 
 **Omar Mattar**
 
-Java Developer in Progress 🚀
+Java Backend Development Learner
